@@ -13,11 +13,16 @@ export default function 入口() {
         <p className="辅">先复位演示板卡与总线，再占 SPI0；同总线第二开应落冲突账；关闭会话后总线验应通过。</p>
       </section>
       <h2 className="题">操作台</h2>
-      <p className="述">演示按钮走主链：复位 → 占线 → 争线冲突 → 关释 → 核证。</p>
+      <p className="述">
+        演示按钮走同票租板臂：复位 → 发票（待领租约，板前缀同源）→ 持本板租约开写绿 →
+        持邻板/手改/撕证租约红「邻板租约·租约无证」→ 关释 → 核证。
+      </p>
       {err && <pre className="码">{err}</pre>}
       <div className="行">
         <button className="次" onClick={() => 递("/演示/复位").then(reload).catch((e) => setErr(String(e.message || e)))}>演示复位</button>
         <button className="主钮" onClick={() => 递("/演示/占线").then(reload).catch((e) => setErr(String(e.message || e)))}>演示占线</button>
+        <button className="次" onClick={() => 递("/演示/发票", { 外设号: "外设闪存" }).then(reload).catch((e) => setErr(String(e.message || e)))}>板甲发票</button>
+        <button className="次" onClick={() => 递("/演示/发票", { 外设号: "外设乙闪" }).then(reload).catch((e) => setErr(String(e.message || e)))}>邻板发票</button>
         <button className="次" onClick={reload}>刷新总览</button>
       </div>
       {ov && (

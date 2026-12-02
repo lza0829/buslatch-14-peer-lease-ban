@@ -8,7 +8,7 @@ export default function 冲突账() {
   return (
     <div>
       <h1 className="题">冲突账</h1>
-      <p className="述">争线失败闭落账。败方会话与胜出租约可回翻。</p>
+      <p className="述">争线失败闭落账。邻板租约与租约无证错码同屏，败方会话与胜出租约可回翻；失败闭不写占用绿。</p>
       <Table rows={rows} />
     </div>
   );

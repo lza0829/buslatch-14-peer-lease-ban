@@ -3,6 +3,7 @@ from pydantic import BaseModel
 
 from app.db import 连接
 from app.modules import 总线外设闩
+from app.modules import 邻板租约禁串
 
 api = APIRouter()
 
@@ -84,13 +85,16 @@ def 列冲突():
 class 开会话入(BaseModel):
     外设号: str
     幂等键: str = ""
+    租约号: str = ""
 
 
 @api.post("/会话廊/开")
 def 开会话(body: 开会话入):
     c = 连接()
     try:
-        return 总线外设闩.开会话(c, body.外设号, body.幂等键)
+        return 总线外设闩.开会话(c, body.外设号, body.幂等键, body.租约号)
+    except 邻板租约禁串.邻租异常 as e:
+        raise HTTPException(409, {"错码": e.错码, "讯": e.讯}) from e
     except 总线外设闩.闩异常 as e:
         raise HTTPException(409, str(e)) from e
     finally:
@@ -126,6 +130,21 @@ def 演示占线():
     c = 连接()
     try:
         return 总线外设闩.演示占线(c)
+    except 总线外设闩.闩异常 as e:
+        raise HTTPException(409, str(e)) from e
+    finally:
+        c.close()
+
+
+class 发票入(BaseModel):
+    外设号: str
+
+
+@api.post("/演示/发票")
+def 演示发票(body: 发票入):
+    c = 连接()
+    try:
+        return 总线外设闩.演示发票(c, body.外设号)
     except 总线外设闩.闩异常 as e:
         raise HTTPException(409, str(e)) from e
     finally:

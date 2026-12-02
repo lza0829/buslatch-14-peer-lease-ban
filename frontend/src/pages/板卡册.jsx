@@ -8,7 +8,7 @@ export default function 板卡册() {
   return (
     <div>
       <h1 className="题">板卡册</h1>
-      <p className="述">已入册板卡。总线与外设挂在板号下，禁止跨板串租约。</p>
+      <p className="述">已入册板卡。总线与外设挂在板号下；租约号板前缀与板号同源，禁止跨板串租约。</p>
       <Table rows={rows} />
     </div>
   );
